@@ -1,0 +1,40 @@
+{
+  "name": "spark-meter",
+  "version": "0.1.0",
+  "description": "Animated Claude band with model, context, 5h and weekly limits",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "costUnit": {
+      "type": "string",
+      "title": "Session cost",
+      "description": "Show the session cost in tokens or dollars",
+      "default": "tokens",
+      "options": [
+        "dollars",
+        "tokens"
+      ]
+    },
+    "season": {
+      "type": "string",
+      "title": "Holiday",
+      "description": "auto follows the date (Christmas Dec 1–26, New Year Dec 27–Jan 2); the others force a hat to preview it",
+      "default": "auto",
+      "options": [
+        "auto",
+        "xmas",
+        "newyear",
+        "normal"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "Language of the band's labels and alerts",
+      "default": "en",
+      "options": [
+        "en",
+        "es"
+      ]
+    }
+  }
+}
