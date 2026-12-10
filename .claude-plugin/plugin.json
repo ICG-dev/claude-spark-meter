@@ -1,6 +1,6 @@
 {
   "name": "spark-meter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Animated Claude band with model, context, 5h and weekly limits",
   "types": "./types/index.d.ts",
   "userConfig": {
