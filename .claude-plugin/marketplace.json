@@ -1,0 +1,13 @@
+{
+  "name": "claude-spark-meter",
+  "owner": {
+    "name": "ICG-dev"
+  },
+  "plugins": [
+    {
+      "name": "spark-meter",
+      "source": "./"
+    }
+  ],
+  "description": "Animated band for Claude Code with model, effort, context and usage limits"
+}

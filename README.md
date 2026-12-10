@@ -60,7 +60,30 @@ The band drops items by terminal width instead of wrapping:
 
 Requirements: Claude Code with mod support (hooks modules): v2.1.287 or later in the terminal, v2.1.286 or later in the desktop app (it bundles its own copy; check with `/status`). The mod has no dependencies. The band draws in the terminal, the desktop app and VS Code.
 
-1. Copy the `spark-meter` folder to a fixed place, for example `~/.claude/mods/spark-meter`.
+### From GitHub (recommended)
+
+In a Claude Code session:
+
+```
+/plugin install spark-meter --marketplace ICG-dev/claude-spark-meter
+```
+
+Or from the terminal:
+
+```
+claude plugin install spark-meter --marketplace ICG-dev/claude-spark-meter
+```
+
+Claude Code asks whether to add the marketplace (answer `y`) and in which scope to install it. It stays active in that session and new ones.
+
+### From a local folder
+
+1. Clone the repository:
+
+   ```
+   git clone https://github.com/ICG-dev/claude-spark-meter.git ~/.claude/mods/spark-meter
+   ```
+
 2. Check that it loads:
 
    ```
@@ -111,6 +134,7 @@ Notes on cost:
 ```
 spark-meter/
 ├── .claude-plugin/plugin.json   manifest and options (costUnit, language, season)
+├── .claude-plugin/marketplace.json  lets you install it from GitHub
 ├── hooks/
 │   ├── hooks.json               points to the module
 │   ├── register.tsx             the whole mod: animation, data and drawing
@@ -143,4 +167,8 @@ To change how often Clawd has coffee, edit `COFFEE_EVERY` in `hooks/register.tsx
 - **5-hour and weekly limits:** only available on a subscription and after the first API reply; until then they show `—`.
 - **Terminals and fonts:** the pixel art relies on the terminal drawing block characters edge to edge. Terminals that draw them natively (Ghostty, iTerm2, WezTerm, GNOME Terminal) look right; macOS Terminal leaves thin gaps between rows. If your font gives a symbol a different width, the band can look misaligned.
 - **Desktop app and VS Code:** the pixel art asks for the monospaced face (`mono`), so it stays aligned, but these apps leave a little space between lines, so thin seams show between rows. The band is also narrower there, so compact mode may hide the cost.
-- **Loading in the desktop app:** loading from `CLAUDE_CODE_PLUGIN_DIRS` worked in testing but is not documented for the desktop app; installing from a marketplace is the documented route.
+- **Loading in the desktop app:** loading from `CLAUDE_CODE_PLUGIN_DIRS` worked in testing but is not documented for the desktop app; installing from GitHub (see [Installation](#installation)) is the documented route.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

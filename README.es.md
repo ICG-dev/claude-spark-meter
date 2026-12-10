@@ -60,7 +60,30 @@ La franja quita elementos según el ancho de la terminal en vez de cortar la lí
 
 Requisitos: Claude Code con soporte de mods (hooks modules): v2.1.287 o más nueva en la terminal, v2.1.286 o más nueva en la app de escritorio (trae su propia copia; revísala con `/status`). El mod no tiene dependencias. La franja se dibuja en la terminal, la app de escritorio y VS Code.
 
-1. Copia la carpeta `spark-meter` a un lugar fijo, por ejemplo `~/.claude/mods/spark-meter`.
+### Desde GitHub (recomendado)
+
+En una sesión de Claude Code:
+
+```
+/plugin install spark-meter --marketplace ICG-dev/claude-spark-meter
+```
+
+O desde la terminal:
+
+```
+claude plugin install spark-meter --marketplace ICG-dev/claude-spark-meter
+```
+
+Claude Code pregunta si agregar el marketplace (responde `y`) y en qué alcance instalarlo. Queda activo en esa sesión y en las nuevas.
+
+### Desde una carpeta local
+
+1. Clona el repositorio:
+
+   ```
+   git clone https://github.com/ICG-dev/claude-spark-meter.git ~/.claude/mods/spark-meter
+   ```
+
 2. Valida que cargue:
 
    ```
@@ -111,6 +134,7 @@ Notas sobre el costo:
 ```
 spark-meter/
 ├── .claude-plugin/plugin.json   manifiesto y opciones (costUnit, language, season)
+├── .claude-plugin/marketplace.json  permite instalarlo desde GitHub
 ├── hooks/
 │   ├── hooks.json               apunta al módulo
 │   ├── register.tsx             todo el mod: animación, datos y dibujo
@@ -143,4 +167,8 @@ Para cambiar la frecuencia del café, edita `COFFEE_EVERY` en `hooks/register.ts
 - **Límites 5 h y semanal:** solo hay datos con suscripción y después de la primera respuesta de la API; antes se muestra `—`.
 - **Terminales y fuentes:** el pixel art depende de que el terminal dibuje los bloques de borde a borde. Los que los dibujan por su cuenta (Ghostty, iTerm2, WezTerm, terminal de GNOME) se ven bien; Terminal de macOS deja rayas finas entre filas. Si tu fuente dibuja algún símbolo con otro ancho, la franja puede verse desalineada.
 - **App de escritorio y VS Code:** el pixel art pide la fuente monoespaciada (`mono`) y se mantiene alineado, pero estas apps dejan un poco de espacio entre renglones y se ven rayas finas entre filas. La franja también es más angosta ahí y el modo compacto puede ocultar el costo.
-- **Carga en la app de escritorio:** cargarlo con `CLAUDE_CODE_PLUGIN_DIRS` funcionó en pruebas pero no está documentado para la app; la vía documentada es instalarlo desde un marketplace.
+- **Carga en la app de escritorio:** cargarlo con `CLAUDE_CODE_PLUGIN_DIRS` funcionó en pruebas pero no está documentado para la app; la vía documentada es instalarlo desde GitHub (ver [Instalación](#instalación)).
+
+## Licencia
+
+MIT, ver [LICENSE](LICENSE).

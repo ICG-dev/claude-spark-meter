@@ -36,5 +36,10 @@
         "es"
       ]
     }
-  }
+  },
+  "author": {
+    "name": "ICG-dev"
+  },
+  "repository": "https://github.com/ICG-dev/claude-spark-meter",
+  "license": "MIT"
 }
