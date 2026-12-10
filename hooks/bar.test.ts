@@ -3,9 +3,9 @@ import { bar } from './register'
 
 test('bar fills by percent and handles missing', () => {
   expect(bar(undefined)).toBe('—')
-  expect(bar(0)).toBe('░░░░░░░░░░ 0%')
-  expect(bar(50)).toBe('█████░░░░░ 50%')
-  expect(bar(150)).toBe('██████████ 100%')
+  expect(bar(0)).toBe('────────── 0%')
+  expect(bar(50)).toBe('━━━━━───── 50%')
+  expect(bar(150)).toBe('━━━━━━━━━━ 100%')
 })
 
 import { hat } from './register'
@@ -45,17 +45,17 @@ test('parse /effort output', () => {
 import { clawd } from './register'
 
 test('coffee break near end of each 75-tick cycle, fixed width', () => {
-  expect(clawd(0).join('')).not.toContain('▐▌')
-  expect(clawd(65)[1]).toContain('▐▌')
-  expect(clawd(75).join('')).not.toContain('▐▌')
-  for (let f = 0; f < 150; f++) expect(clawd(f).every(l => l.length === 11)).toBe(true)
+  expect(clawd(0).join('')).not.toContain('C')
+  expect(clawd(65).join('')).toContain('C')
+  expect(clawd(75).join('')).not.toContain('C')
+  for (let f = 0; f < 150; f++) expect(clawd(f).length === 6 && clawd(f).every(l => l.length === 22)).toBe(true)
 })
 
 test('sonnet wears glasses, others do not', () => {
-  expect(clawd(0, 'claude-sonnet-5-5')[0]).toContain('▛▀█▀▜')
-  expect(clawd(3, 'Sonnet 5.5')[0]).toBe(clawd(3, 'opus')[0]) // blink: head stays whole
-  expect(clawd(0, 'claude-opus-5-5')[0]).not.toContain('▀')
-  for (let f = 0; f < 150; f++) expect(clawd(f, 'sonnet').every(l => l.length === 11)).toBe(true)
+  expect(clawd(0, 'claude-sonnet-5-5')[1]).toContain('gg')
+  expect(clawd(3, 'Sonnet 5.5')).toEqual(clawd(3, 'opus')) // blink: eyes closed, no lenses
+  expect(clawd(0, 'claude-opus-5-5').join('')).not.toContain('g')
+  for (let f = 0; f < 150; f++) expect(clawd(f, 'sonnet').every(l => l.length === 22)).toBe(true)
 })
 
 import { countdown, alertLevel, money } from './register'
@@ -75,24 +75,24 @@ test('alert levels and money', () => {
   expect(alertLevel(85)).toBe(85)
   expect(alertLevel(96)).toBe(95)
   expect(alertLevel(undefined)).toBe(0)
-  expect(money(1.239)).toBe('$1.24')
+  expect(money(1.239)).toBe('~$1.24')
   expect(money(undefined)).toBe('')
 })
 
 test('stressed Clawd gets a sweat drop, same width', () => {
-  expect(clawd(0, 'opus', true)[0][0]).toBe(',')
-  expect(clawd(1, 'opus', true)[0][0]).toBe('’')
-  expect(clawd(0, 'opus', false)[0][0]).toBe(' ')
-  expect(clawd(0, 'opus', true).every(l => l.length === 11)).toBe(true)
+  expect(clawd(0, 'opus', true)[0]![1]).toBe('Z')
+  expect(clawd(1, 'opus', true)[1]![1]).toBe('Z')
+  expect(clawd(0, 'opus', false).join('')).not.toContain('Z')
+  expect(clawd(0, 'opus', true).every(l => l.length === 22)).toBe(true)
 })
 
 import { tokensLabel, toolsLabel } from './register'
 
 test('token and tool labels', () => {
-  expect(tokensLabel(950)).toBe('950 tok')
-  expect(tokensLabel(1234)).toBe('1.23k tok')
-  expect(tokensLabel(12345)).toBe('12.3k tok')
-  expect(tokensLabel(4560000)).toBe('4.56M tok')
+  expect(tokensLabel(950)).toBe('~950 tok')
+  expect(tokensLabel(1234)).toBe('~1.23k tok')
+  expect(tokensLabel(12345)).toBe('~12.3k tok')
+  expect(tokensLabel(4560000)).toBe('~4.56M tok')
   expect(tokensLabel(undefined)).toBe('')
   expect(toolsLabel([])).toBe('')
   expect(toolsLabel(['Bash'])).toBe('Bash')
@@ -102,8 +102,8 @@ test('token and tool labels', () => {
 test('busy Clawd never drinks coffee and keeps width', () => {
   for (let f = 0; f < 150; f++) {
     const lines = clawd(f, 'opus', false, true)
-    expect(lines.join('')).not.toContain('▐▌')
-    expect(lines.every(l => l.length === 11)).toBe(true)
+    expect(lines.join('')).not.toContain('C')
+    expect(lines.every(l => l.length === 22)).toBe(true)
   }
 })
 
@@ -134,11 +134,53 @@ test('layout drops extras on narrow terminals', () => {
 })
 
 test('sad Clawd has droopy eyes, no glasses; skill hats', () => {
-  expect(clawd(0, 'opus', false, false, true)[0]).toContain('▛▄█▄▜')
+  expect(clawd(0, 'opus', false, false, true)[1]).not.toContain('E')
+  expect(clawd(0, 'opus', false, false, true)[2]).toContain('E')
   expect(wearsGlasses('sonnet', true)).toBe(false)
   expect(wearsGlasses('sonnet', false)).toBe(true)
-  for (let f = 0; f < 150; f++) expect(clawd(f, 'sonnet', true, false, true).every(l => l.length === 11)).toBe(true)
+  for (let f = 0; f < 150; f++) expect(clawd(f, 'sonnet', true, false, true).every(l => l.length === 22)).toBe(true)
   expect(skillHat('caveman:caveman', 0).line.length).toBe(9)
   expect(skillHat('caveman:caveman', 0).color).toBe('#A0703C')
   expect(skillHat('unknown-thing', 0).color).toBe('#A78BFA')
+})
+
+import { season, newYearLabel, santaHat, partyHat, holidayColor, shade, quadRows, clawdPalette, modelHat } from './register'
+
+test('holiday seasons and hats', () => {
+  expect(season(new Date(2026, 11, 1))).toBe('xmas')
+  expect(season(new Date(2026, 11, 26))).toBe('xmas')
+  expect(season(new Date(2026, 11, 27))).toBe('newyear')
+  expect(season(new Date(2027, 0, 2))).toBe('newyear')
+  expect(season(new Date(2027, 0, 3))).toBeUndefined()
+  expect(season(new Date(2026, 10, 30))).toBeUndefined()
+  expect(newYearLabel(new Date(2026, 11, 31))).toContain('2027')
+  expect(newYearLabel(new Date(2027, 0, 1))).toContain('2027')
+  expect(newYearLabel(new Date(2026, 11, 30), 'es')).toBe('✦ Feliz Año Nuevo 2027 ✦')
+  expect(holidayColor('claude-opus-5-5')).toBe('#D93B3B')
+  expect(holidayColor('claude-sonnet-5-5')).toBe('#6A9BCC')
+  expect(holidayColor('mystery')).toBe('#D93B3B')
+  expect(shade('#808080', 0.5)).toBe('#404040')
+  expect(shade('#000000', 2)).toBe('#ffffff')
+  const width = (rows: { text: string }[][]) => rows.map(r => r.map(seg => seg.text).join('').length)
+  for (const model of ['opus', 'sonnet', 'haiku', 'fable', 'mythos', 'gpt', 'gemini', '']) {
+    expect(width(santaHat(model, 0))).toEqual([11, 11])
+    expect(width(partyHat(model, 0))).toEqual([11, 11])
+    expect(width(partyHat(model, 1))).toEqual([11, 11])
+    for (let f = 0; f < 3; f++) expect(width(santaHat(model, f))).toEqual([11, 11])
+  }
+  expect(santaHat('opus', 0)[1]!.map(seg => seg.text).join('')).toContain('●')
+  expect(santaHat('sonnet', 0).flat().some(seg => seg.color === '#6A9BCC')).toBe(true)
+  expect(quadRows(['AB..', 'AA.A'], { A: 'red', B: 'blue' })).toEqual([
+    [{ text: '▙', color: 'red', bg: 'blue' }, { text: '▗', color: 'red' }],
+  ])
+  expect(quadRows(['*.', '..'], { '*': 'white' })).toEqual([[{ text: '●', color: 'white' }]])
+  for (const model of ['claude-opus-5-5', 'Sonnet 5.5', 'haiku', 'fable', 'mythos', 'gpt-6', 'gemini']) {
+    expect(width(modelHat(model, 0)!)).toEqual([11, 11])
+    expect(width(modelHat(model, 1)!)).toEqual([11, 11])
+  }
+  expect(modelHat('mystery', 0)).toBeUndefined()
+  expect(modelHat('haiku', 0)!.flat().some(seg => seg.text === '✿')).toBe(true)
+  for (let f = 0; f < 150; f++) {
+    expect(width(quadRows(clawd(f, 'sonnet', f % 3 === 0, f % 5 === 0), clawdPalette(f % 2 === 0)))).toEqual([11, 11, 11])
+  }
 })
